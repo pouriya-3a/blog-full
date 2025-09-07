@@ -29,7 +29,7 @@ export const getOnePost = catchAsync(async (req, res, next) => {
 export const createPost = catchAsync(async (req, res, next) => {
   const { title = null, description = null, image = null, categoryId = null } = req.body;
   if (!title || !description || !image || !categoryId) {
-    return next(new HandleERROR("send all requrds !"));
+    return next(new HandleERROR("send all requrds !" , 422));
   }
   const post = await Post.create({
     title,

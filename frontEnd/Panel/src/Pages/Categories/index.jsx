@@ -1,15 +1,26 @@
-import { IconButton, Stack, Table, TableBody, TableCell, TableHead, TableRow } from "@mui/material";
+import {
+  Button,
+  IconButton,
+  Stack,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableRow,
+} from "@mui/material";
 import React, { useEffect, useState } from "react";
 import Header from "../../Components/Header";
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
+import { useNavigate } from "react-router-dom";
 
 export default function Categories() {
+  const navigate = useNavigate()
   const [refetch, setRefetch] = useState(false);
   const [categories, setCategories] = useState([]);
   const token =
     "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4YjMyYzc0NjJiMDQ0MWU2Mzc3YWVmMSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc1NjcyNzc0M30.yu7ZxCTPXZuE6YYdaSu4ZMJeal5GjTjEL_gYuL5aV7U";
-  
+
   useEffect(() => {
     (async () => {
       try {
@@ -47,7 +58,7 @@ export default function Categories() {
           {category?.title}
         </TableCell>
         <TableCell align="center" sx={{ color: "black" }}>
-        {new Date(category?.createdAt).toLocaleDateString("fa-IR")}
+          {new Date(category?.createdAt).toLocaleDateString("fa-IR")}
         </TableCell>
         <TableCell align="center" sx={{ color: "black" }}>
           <IconButton color="secondary">
@@ -60,7 +71,7 @@ export default function Categories() {
       </TableRow>
     );
   });
-  
+
   return (
     <Stack>
       <Header text={"مشاهده دسته بندی ها"} />
@@ -82,7 +93,9 @@ export default function Categories() {
           </TableRow>
         </TableHead>
         <TableBody>
-          {categoriesShow?.length > 0 ? categoriesShow : (
+          {categoriesShow?.length > 0 ? (
+            categoriesShow
+          ) : (
             <TableRow>
               <TableCell colSpan={4} align="center" sx={{ color: "black" }}>
                 هیچ دسته بندی یافت نشد
@@ -91,6 +104,19 @@ export default function Categories() {
           )}
         </TableBody>
       </Table>
+      <Button
+      onClick={() => navigate("/")}
+        color="secondary"
+        variant="contained"
+        sx={{
+          width: "max-content",
+          padding: "8px 16px",
+          my: "2rem",
+          mx: "auto",
+        }}
+      >
+        ساختن دسته بندی جدید
+      </Button>
     </Stack>
   );
 }

@@ -1,10 +1,12 @@
-import { IconButton, Stack, Table, TableBody, TableCell, TableHead, TableRow } from "@mui/material";
+import { Button, IconButton, Stack, Table, TableBody, TableCell, TableHead, TableRow } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import Header from "../../Components/Header";
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
+import { useNavigate } from "react-router-dom";
 
 export default function Posts() {
+  const navigate = useNavigate()
   const [refetch, setRefetch] = useState(false);
   const [posts, setPosts] = useState([]);
   const token =
@@ -46,7 +48,7 @@ export default function Posts() {
           {e?.title}
         </TableCell>
         <TableCell align="center" sx={{ color: "black" }}>
-          {e?.description}
+          {e?.description?.split("").slice(0 , 30).join("") + "..."}
         </TableCell>
         <TableCell align="center" sx={{ color: "black" }}>
           <IconButton color="secondary">
@@ -91,6 +93,19 @@ export default function Posts() {
           )}
         </TableBody>
       </Table>
+      <Button
+      onClick={() => navigate("/posts/create")}
+        color="secondary"
+        variant="contained"
+        sx={{
+          width: "max-content",
+          padding: "8px 16px",
+          my: "2rem",
+          mx: "auto",
+        }}
+      >
+        ساختن پست جدید
+      </Button>
     </Stack>
   );
 }

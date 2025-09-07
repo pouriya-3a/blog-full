@@ -2,8 +2,7 @@ import { IconButton, Stack, Table, TableBody, TableCell, TableHead, TableRow } f
 import React, { useEffect, useState } from "react";
 import Header from "../../Components/Header";
 import EditIcon from "@mui/icons-material/Edit";
-import DeleteIcon from "@mui/icons-material/Delete";
-
+ 
 export default function Users() {
   const [refetch, setRefetch] = useState(false);
   const [users, setUsers] = useState([]);
@@ -13,7 +12,7 @@ export default function Users() {
   useEffect(() => {
     (async () => {
       try {
-        const res = await fetch(import.meta.env.VITE_API + "api/users" , {
+        const res = await fetch(import.meta.env.VITE_API + "api/users", {
           method: "GET",
           headers: {
             authorization: `Bearer ${token}`,
@@ -43,11 +42,6 @@ export default function Users() {
         <TableCell align="center" sx={{ color: "black" }}>
           {new Date(user?.createdAt).toLocaleDateString("fa-IR")}
         </TableCell>
-        <TableCell align="center" sx={{ color: "black" }}>
-          <IconButton color="secondary">
-            <EditIcon />
-          </IconButton>
-        </TableCell>
       </TableRow>
     );
   });
@@ -68,9 +62,6 @@ export default function Users() {
             </TableCell>
             <TableCell align="center" sx={{ color: "blue" }}>
               تاریخ عضویت
-            </TableCell>
-            <TableCell align="center" sx={{ color: "blue" }}>
-              آپدیت
             </TableCell>
           </TableRow>
         </TableHead>
