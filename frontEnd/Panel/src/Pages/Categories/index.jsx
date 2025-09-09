@@ -13,9 +13,10 @@ import Header from "../../Components/Header";
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
 import { useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
 
 export default function Categories() {
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   const [refetch, setRefetch] = useState(false);
   const [categories, setCategories] = useState([]);
   const token =
@@ -43,8 +44,10 @@ export default function Categories() {
         },
       });
       setRefetch(!refetch);
+      toast.success("با موفقیت حذف شد")
     } catch (error) {
       console.log(error);
+      toast.error("با موفقیت حذف نشد")
     }
   };
 
@@ -61,7 +64,7 @@ export default function Categories() {
           {new Date(category?.createdAt).toLocaleDateString("fa-IR")}
         </TableCell>
         <TableCell align="center" sx={{ color: "black" }}>
-          <IconButton color="secondary">
+          <IconButton onClick={() => navigate("update/"+category?._id)} color="secondary">
             <EditIcon />
           </IconButton>
           <IconButton onClick={() => handleDelete(category?._id)} color="error">
@@ -105,7 +108,7 @@ export default function Categories() {
         </TableBody>
       </Table>
       <Button
-      onClick={() => navigate("/")}
+        onClick={() => navigate("create")}
         color="secondary"
         variant="contained"
         sx={{

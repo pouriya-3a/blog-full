@@ -2,12 +2,12 @@ import { IconButton, Stack, Table, TableBody, TableCell, TableHead, TableRow } f
 import React, { useEffect, useState } from "react";
 import Header from "../../Components/Header";
 import EditIcon from "@mui/icons-material/Edit";
- 
+import { useSelector } from "react-redux";
+
 export default function Users() {
   const [refetch, setRefetch] = useState(false);
   const [users, setUsers] = useState([]);
-  const token =
-    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4YjMyYzc0NjJiMDQ0MWU2Mzc3YWVmMSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc1NjcyNzc0M30.yu7ZxCTPXZuE6YYdaSu4ZMJeal5GjTjEL_gYuL5aV7U";
+  const { token } = useSelector((state) => state.userSliceReducer);
 
   useEffect(() => {
     (async () => {

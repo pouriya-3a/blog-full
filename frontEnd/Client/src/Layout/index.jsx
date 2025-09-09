@@ -1,17 +1,15 @@
-import { Stack } from "@mui/material";
-import React from "react";
-import { Outlet } from "react-router-dom";
-import SideBar from "./SideBar";
+import { Stack } from '@mui/material'
+import React from 'react'
+import { Outlet } from 'react-router-dom'
+import Navbar from './Navbar'
+import Footer from './Footer'
 
 export default function Layout() {
   return (
-    <Stack direction={"row-reverse"}>
-      <Stack width={"20%"}>
-        <SideBar />
-      </Stack>
-      <Stack  sx={{direction:"rtl"}} width={"80%"}>
+    <Stack>
+        <Navbar />
         <Outlet />
-      </Stack>
+        <Footer />
     </Stack>
-  );
+  )
 }

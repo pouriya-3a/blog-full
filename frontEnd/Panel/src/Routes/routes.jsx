@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router-dom";
+import { createBrowserRouter, redirect } from "react-router-dom";
 import Layout from "../Layout";
 import Posts from "../Pages/Posts";
 import Users from "../Pages/Users";
@@ -8,10 +8,27 @@ import Home from "../Pages/Home";
 import CreatPost from "../Pages/Posts/CreatePost";
 import Register from "../Pages/Auth/Register";
 import Login from "../Pages/Auth/Login";
+import { store } from "../Store/store";
+import CreatCategory from "../Pages/Categories/CreateCategory";
+import UpdateCategory from "../Pages/Categories/UpdateCategory";
+import UpdatePost from "../Pages/Posts/UpdatePost";
+
+export const authLoader = () => {
+  const token = store.getState().userSliceReducer.token;
+
+  // const navigate=useNavigate()
+  if (!token) {
+    return redirect("/login");
+    // navigate("/")
+  }
+
+  return null;
+};
 export const router = createBrowserRouter([
   {
     path: "/",
     element: <Layout />,
+    loader: authLoader,
     children: [
       {
         index: true,
@@ -27,7 +44,7 @@ export const router = createBrowserRouter([
       },
       {
         path: "posts/update/:id",
-        element: <Posts />,
+        element: <UpdatePost />,
       },
       {
         path: "users",
@@ -51,11 +68,11 @@ export const router = createBrowserRouter([
       },
       {
         path: "categories/create",
-        element: <Categories />,
+        element: <CreatCategory />,
       },
       {
         path: "categories/update/:id",
-        element: <Categories />,
+        element: <UpdateCategory />,
       },
     ],
   },

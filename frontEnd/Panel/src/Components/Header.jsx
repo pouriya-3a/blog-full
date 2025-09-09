@@ -5,9 +5,9 @@ import { useNavigate } from "react-router-dom";
 import { clearUser } from "../Store/Slices/userSlice";
 
 export default function Header({ text }) {
-  const dispatch = useDispatch()
-  const {token} = useSelector(state => state.userSliceReducer)
-  console.log(token)
+  const dispatch = useDispatch();
+  const { token } = useSelector((state) => state.userSliceReducer);
+  console.log(token);
   const navigate = useNavigate();
   return (
     <Stack direction={"row"} m={"3rem"} justifyContent={"space-between"} px={"2rem"}>
@@ -18,7 +18,19 @@ export default function Header({ text }) {
         <Button onClick={() => navigate("/")} color="secondary" variant={"outlined"} sx={{}}>
           خانه
         </Button>
-        <Button onClick={token ? () => dispatch(clearUser()) : () => navigate("/login")} color="error" variant={"contained"} sx={{}}>
+        <Button
+          onClick={
+            token
+              ? () => {
+                  dispatch(clearUser());
+                  navigate("/login");
+                }
+              : () => navigate("/login")
+          }
+          color="error"
+          variant={"contained"}
+          sx={{}}
+        >
           {token ? "خروج" : "ورود"}
         </Button>
       </Stack>

@@ -7,9 +7,11 @@ import { RouterProvider } from "react-router-dom";
 import { router } from "./Routes/routes.jsx";
 import { Provider } from "react-redux";
 import { store } from "./Store/store.js";
+import { Toaster } from "react-hot-toast";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
+    <Toaster />
     <CssBaseline>
       <Provider store={store}>
         <RouterProvider router={router}>

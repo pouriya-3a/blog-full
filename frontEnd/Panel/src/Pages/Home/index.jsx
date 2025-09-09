@@ -5,9 +5,12 @@ import CategoryIcon from "@mui/icons-material/Category";
 import InventoryIcon from "@mui/icons-material/Inventory";
 import ChatIcon from "@mui/icons-material/Chat";
 import { useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { clearUser } from "../../Store/Slices/userSlice";
 
 export default function Home() {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
   const menuItems = [
     { icon: PeopleAltIcon, name: "کاربر ها", path: "/users" },
     { icon: CategoryIcon, name: "دسته بندی ها", path: "/categories" },
@@ -43,14 +46,33 @@ export default function Home() {
         justifyContent: "center",
         alignItems: "center",
         width: "100%",
-        height:"100vh"
+        height: "100vh",
       }}
     >
       <Typography color="primary" variant="h4">
         ادمین عزیز خوش آمدید
       </Typography>
-      <Stack direction={"row"} sx={{ direction: "row", gap: "24px", my: "24px" }}>
+      <Stack direction={"row"} sx={{ direction: "row", gap: "24px", my: "3rem" }}>
         {showItems}
+      </Stack>
+      <Stack
+        direction={"row-reverse"}
+        sx={{
+          alignItems: "center",
+          gap: "2rem",
+        }}
+      >
+        <Button
+          onClick={() => {
+            dispatch(clearUser());
+            navigate("/login");
+          }}
+          color="error"
+          variant="contained"
+        >
+          خروج
+        </Button>{" "}
+        <Typography>کلیک کن برو بیرون</Typography>
       </Stack>
     </Stack>
   );

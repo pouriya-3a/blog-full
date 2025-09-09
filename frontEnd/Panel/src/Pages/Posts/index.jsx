@@ -51,7 +51,7 @@ export default function Posts() {
           {e?.description?.split("").slice(0 , 30).join("") + "..."}
         </TableCell>
         <TableCell align="center" sx={{ color: "black" }}>
-          <IconButton color="secondary">
+          <IconButton onClick={() => navigate("update/" + e?._id)} color="secondary">
             <EditIcon />
           </IconButton>
           <IconButton onClick={() => handleDelete(e?._id)} color="error">

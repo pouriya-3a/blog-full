@@ -23,7 +23,7 @@ export const getOnePost = catchAsync(async (req, res, next) => {
     .paginate()
     .populate();
   const executeFeatures = await features.execute();
-  return res.status(200).json(executeFeatures);
+  return res.status(200).json({...executeFeatures , data : executeFeatures.data.at(0)});
 });
 
 export const createPost = catchAsync(async (req, res, next) => {

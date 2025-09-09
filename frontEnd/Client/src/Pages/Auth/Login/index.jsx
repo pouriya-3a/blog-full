@@ -62,6 +62,7 @@ const Login = () => {
           return toast.error("نام کاربری یا رمز عبور نادرست است");
         }
         console.log(data);
+        dispatch(updateUser({user : data?.data?.user , token : data?.data?.token}))
         toast.success("با موفقیت وارد شدید");
         navigate("/"); // Redirect to dashboard after login
       } catch (error) {

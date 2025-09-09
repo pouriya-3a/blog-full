@@ -24,7 +24,7 @@ export const getOneCategory = catchAsync(async (req, res, next) => {
     .paginate()
     .populate();
   const executeFeatures = await features.execute();
-  return res.status(200).json(executeFeatures);
+  return res.status(200).json({...executeFeatures , data : executeFeatures.data.at(0)});
 });
 
 export const createCategory = catchAsync(async (req, res, next) => {
@@ -51,6 +51,7 @@ export const updateCategory = catchAsync(async (req, res, next) => {
 });
 export const removeCategory = catchAsync(async (req, res, next) => {
   const posts = Post.find({ categoryId: req.params.id });
+  console.log(posts)
   if (posts?.length > 0) {
     return next(new HandleERROR("category have posts !", 422));
   }
